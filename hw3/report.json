@@ -1,0 +1,114 @@
+{
+  "levels": {
+    "DEBUG": 566,
+    "INFO": 1211,
+    "WARNING": 302,
+    "ERROR": 42,
+    "CRITICAL": 6
+  },
+  "errors_by_hour_msk": {
+    "00": 0,
+    "01": 0,
+    "02": 2,
+    "03": 5,
+    "04": 13,
+    "05": 3,
+    "06": 0,
+    "07": 1,
+    "08": 2,
+    "09": 0,
+    "10": 2,
+    "11": 1,
+    "12": 0,
+    "13": 2,
+    "14": 0,
+    "15": 0,
+    "16": 0,
+    "17": 3,
+    "18": 3,
+    "19": 0,
+    "20": 3,
+    "21": 1,
+    "22": 0,
+    "23": 1
+  },
+  "top_errors": [
+    [
+      "Платёж <N> отклонён банком",
+      12
+    ],
+    [
+      "Write to disk sda<N> failed",
+      9
+    ],
+    [
+      "Ошибка записи в файл report_<N>.csv",
+      6
+    ],
+    [
+      "Job <N> crashed with exit code <N>",
+      5
+    ],
+    [
+      "Retry <N> of <N> failed | queue=orders",
+      3
+    ]
+  ],
+  "longest_gap": {
+    "start": "2026-10-25T04:08:06+03:00",
+    "end": "2026-10-25T04:43:53+03:00",
+    "seconds": 2147
+  },
+  "bad_lines": [
+    {
+      "file": "cache.log",
+      "line_no": 151,
+      "reason": "неизвестный уровень 'ERR'"
+    },
+    {
+      "file": "cache.log",
+      "line_no": 313,
+      "reason": "ожидалось 3 части, разделённые ' | '"
+    },
+    {
+      "file": "cache.log",
+      "line_no": 379,
+      "reason": "некорректное время '2026-02-30 00:04:49': day is out of range for month"
+    },
+    {
+      "file": "db.log",
+      "line_no": 106,
+      "reason": "некорректное время '2026-10-24T29:32:47Z': hour must be in 0..23"
+    },
+    {
+      "file": "db.log",
+      "line_no": 129,
+      "reason": "неизвестный уровень 'WA2026-10-24T12:44:41Z'"
+    },
+    {
+      "file": "db.log",
+      "line_no": 135,
+      "reason": "неизвестный уровень 'CRIT'"
+    },
+    {
+      "file": "db.log",
+      "line_no": 150,
+      "reason": "неизвестный уровень 'Warn'"
+    },
+    {
+      "file": "db.log",
+      "line_no": 499,
+      "reason": "ожидалось 3 части, разделённые ' | '"
+    },
+    {
+      "file": "search.log",
+      "line_no": 42,
+      "reason": "ожидалось 3 части, разделённые ' | '"
+    },
+    {
+      "file": "search.log",
+      "line_no": 116,
+      "reason": "некорректное время '2026-10-32T23:47:47': day is out of range for month"
+    }
+  ]
+}
