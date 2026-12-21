@@ -102,6 +102,7 @@ def main() -> None:
             text = read_log_file(log_path)
         except ValueError as e:
             # весь файл не прочитался — фиксируем как одну «битую строку»
+            print(f"{log_path.name}: {e}")
             bad_lines.append({"file": log_path.name, "line_no": 1, "reason": str(e)})
             continue
 
@@ -131,6 +132,7 @@ def main() -> None:
                 if naive_now is not None:
                     prev_naive = naive_now
             except ValueError as e:
+                print(f"{log_path.name}:{line_no} — {e}")
                 bad_lines.append({
                     "file": log_path.name,
                     "line_no": line_no,
@@ -139,7 +141,7 @@ def main() -> None:
                 continue
 
             levels[level] += 1
-            all_times.append(dt)
+            all_times.append(dt.astimezone(MSK))
 
             if level == "ERROR":
                 msk_hour = dt.astimezone(MSK).hour
