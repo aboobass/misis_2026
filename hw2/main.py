@@ -65,7 +65,7 @@ for line in LOG.split("\n"):
     if payer_key not in ALIASES:
         payer_key = next((e.lower().strip(".,:;!?—–-")
                           for e in elems if e.lower().strip(".,:;!?—–-") in ALIASES), None)
-    payer = ALIASES[payer_key]
+    payer = ALIASES.get(payer_key, "неизвестный")
     paid_once.add(payer)
 
     num_chunks = []
@@ -75,16 +75,27 @@ for line in LOG.split("\n"):
             num_chunks.append(cleaned)
 
     money_str = ""
-    for chunk in num_chunks:
-        chunk = chunk.replace(",", ".")
-        if not money_str:
-            money_str = chunk
-        elif money_str.endswith(".") or chunk.startswith("."):
-            money_str += chunk
-        else:
+    decimal_part = False
+
+    for i, elem in enumerate(elems[1:]):
+        for ch in elem:
+            if ch.isdigit():
+                money_str += ch
+            elif ch in ".," and money_str and not decimal_part:
+                money_str += "."
+                decimal_part = True
+
+        # Продолжаем сбор цифр, пока не закончилась сумма.
+        if money_str and (
+            i + 2 >= len(elems)
+            or not elems[i + 2][0].isdigit()
+        ):
             break
-    money_str = money_str.strip(".")
-    money_cents = round(float(money_str) * 100) if money_str else 0
+
+    if not money_str:
+        raise ValueError(f"Не удалось найти сумму: {line}")
+
+    money_cents = int(float(money_str) * 100 + 0.5)
 
     lower_elems = [e.lower().strip(".,:;!?—–-") for e in elems[1:]]
     participants = set()
@@ -96,11 +107,10 @@ for line in LOG.split("\n"):
         if w in ("все", "всех", "всем", "всеми"):
             participants |= ALL
         elif w in ALIASES:
-            participants.add(ALIASES[w])
-    if negate:
-        participants = ALL - participants
-    if not participants:
-        participants = set(ALL)
+            if negate:
+                participants.discard(ALIASES[w])
+            else:
+                participants.add(ALIASES[w])
 
     participated.append(participants)
 
