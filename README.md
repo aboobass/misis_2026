@@ -14,6 +14,11 @@ python3 hw2/main.py
 python3 hw3/main.py
 ```
 
+Если запускаете на старых версиях python (например, 3.9), то необходимо добавить код в начало файла hw3/main.py
+```python
+from __future__ import annotations
+```
+
 ## Мои решения
 
 ### ДЗ1. «Календарь чужой планеты»
