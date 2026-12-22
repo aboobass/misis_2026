@@ -9,9 +9,9 @@
 
 
 ```bash
-python hw1/main.py
-python hw2/main.py
-python hw3/main.py
+python3 hw1/main.py
+python3 hw2/main.py
+python3 hw3/main.py
 ```
 
 ## Мои решения
